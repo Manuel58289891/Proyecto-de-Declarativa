@@ -1,0 +1,141 @@
+:root {
+  font-family:
+    'Inter', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont,
+    sans-serif;
+  color: #10231f;
+  background: #f3f6f5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --bg: #f3f6f5;
+  --surface: #ffffff;
+  --surface-2: #f8faf9;
+  --surface-3: #edf3f0;
+  --ink: #10231f;
+  --ink-soft: #31443e;
+  --muted: #6c7c76;
+  --muted-2: #91a09a;
+  --line: #e3eae7;
+  --line-strong: #cfdad5;
+  --brand: #10231f;
+  --brand-2: #163a30;
+  --accent: #f97316;
+  --accent-strong: #ea580c;
+  --accent-soft: #fff1e7;
+  --teal: #0d9488;
+  --teal-soft: #e8f7f4;
+  --blue: #2563eb;
+  --violet: #7c3aed;
+  --pink: #db2777;
+  --green: #15803d;
+  --amber: #d97706;
+  --red: #dc2626;
+  --radius-lg: 20px;
+  --radius: 14px;
+  --radius-sm: 9px;
+  --mono: 'SFMono-Regular', 'Cascadia Code', Consolas, 'Liberation Mono', monospace;
+
+  --shadow-sm: 0 1px 2px rgba(16, 35, 31, 0.03);
+  --shadow:
+    0 1px 2px rgba(16, 35, 31, 0.03), 0 10px 30px -12px rgba(16, 35, 31, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 5% 0%, rgba(13, 148, 136, 0.06), transparent 34%),
+    radial-gradient(circle at 100% 4%, rgba(249, 115, 22, 0.055), transparent 30%),
+    var(--bg);
+  color: var(--ink);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: var(--teal);
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+code,
+pre {
+  font-family: var(--mono);
+}
+
+::selection {
+  background: rgba(249, 115, 22, 0.2);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid rgba(13, 148, 136, 0.65);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c9d6d1 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #c9d6d1;
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #aebfb8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,41 @@
+name: traelo-intelligence
+version: 0.1.0.0
+synopsis: Motor declarativo de asignación de pedidos y optimización de rutas para Tráelo
+description: Proyecto de Programación Declarativa. Ver README.md.
+
+dependencies:
+  - base >= 4.7 && < 5
+  - containers
+  - array
+  - text
+  - bytestring
+  - aeson
+  - deepseq
+  - random
+  - mtl
+
+ghc-options:
+  - -Wall
+
+library:
+  source-dirs: src
+
+executables:
+  traelo-server:
+    main: Main.hs
+    source-dirs: app/server
+    ghc-options: [-threaded, -rtsopts, "-with-rtsopts=-N"]
+    dependencies:
+      - traelo-intelligence
+      - scotty
+      - http-types
+
+  traelo-sim:
+    main: Main.hs
+    source-dirs: app/simulator
+    ghc-options: [-threaded, -rtsopts]
+    dependencies:
+      - traelo-intelligence
+      - aeson-pretty
+      - directory
+      - filepath

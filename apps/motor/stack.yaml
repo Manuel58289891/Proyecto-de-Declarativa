@@ -1,0 +1,8 @@
+resolver: lts-24.69   # GHC 9.10.3 (el mismo que instaló GHCup)
+
+packages:
+  - .
+
+# Usar el GHC instalado con GHCup en lugar de descargar otro.
+system-ghc: true
+install-ghc: false

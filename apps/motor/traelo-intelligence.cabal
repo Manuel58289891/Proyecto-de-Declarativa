@@ -1,0 +1,87 @@
+cabal-version: 1.12
+
+-- This file has been generated from package.yaml by hpack version 0.39.6.
+--
+-- see: https://github.com/sol/hpack
+
+name:           traelo-intelligence
+version:        0.1.0.0
+synopsis:       Motor declarativo de asignación de pedidos y optimización de rutas para Tráelo
+description:    Proyecto de Programación Declarativa. Ver README.md.
+build-type:     Simple
+
+library
+  exposed-modules:
+      Traelo.Analysis
+      Traelo.Assignment
+      Traelo.Baselines
+      Traelo.Engine
+      Traelo.Format
+      Traelo.Metrics
+      Traelo.Problem
+      Traelo.Response
+      Traelo.Route
+      Traelo.Simulation
+      Traelo.Types
+      Traelo.Validation
+  other-modules:
+      Paths_traelo_intelligence
+  hs-source-dirs:
+      src
+  ghc-options: -Wall
+  build-depends:
+      aeson
+    , array
+    , base >=4.7 && <5
+    , bytestring
+    , containers
+    , deepseq
+    , mtl
+    , random
+    , text
+  default-language: Haskell2010
+
+executable traelo-server
+  main-is: Main.hs
+  other-modules:
+      Paths_traelo_intelligence
+  hs-source-dirs:
+      app/server
+  ghc-options: -Wall -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      aeson
+    , array
+    , base >=4.7 && <5
+    , bytestring
+    , containers
+    , deepseq
+    , http-types
+    , mtl
+    , random
+    , scotty
+    , text
+    , traelo-intelligence
+  default-language: Haskell2010
+
+executable traelo-sim
+  main-is: Main.hs
+  other-modules:
+      Paths_traelo_intelligence
+  hs-source-dirs:
+      app/simulator
+  ghc-options: -Wall -threaded -rtsopts
+  build-depends:
+      aeson
+    , aeson-pretty
+    , array
+    , base >=4.7 && <5
+    , bytestring
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , mtl
+    , random
+    , text
+    , traelo-intelligence
+  default-language: Haskell2010
